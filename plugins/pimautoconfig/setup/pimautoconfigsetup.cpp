@@ -8,6 +8,7 @@
 
 #include "accountbuilder.h"
 #include "serverlistmodel.h"
+#include "logintests/logintestjob.h"
 
 #include <QDBusReply>
 
@@ -18,25 +19,9 @@
 #include <KConfigGroup>
 #include <qt6keychain/keychain.h>
 
+#include "helpers.h"
+
 using namespace Qt::Literals;
-
-namespace
-{
-QString protocolToString(KAccountAutoconfigServer::Protocol protocol)
-{
-    return QString::fromUtf8(QMetaEnum::fromType<KAccountAutoconfigServer::Protocol>().valueToKey(protocol));
-}
-
-QString socketTypeToString(KAccountAutoconfigServer::SocketType socket)
-{
-    return QString::fromUtf8(QMetaEnum::fromType<KAccountAutoconfigServer::SocketType>().valueToKey(socket));
-}
-
-QString authenticationTypeToString(KAccountAutoconfigServer::AuthenticationType authentication)
-{
-    return QString::fromUtf8(QMetaEnum::fromType<KAccountAutoconfigServer::AuthenticationType>().valueToKey(authentication));
-}
-}
 
 PIMAutoconfigSetup::PIMAutoconfigSetup(QObject *parent)
     : QObject(parent)
@@ -46,6 +31,7 @@ PIMAutoconfigSetup::PIMAutoconfigSetup(QObject *parent)
     , m_smtpServers(new ServerListModel(this))
     , m_calDavServers(new ServerListModel(this))
     , m_cardDavServers(new ServerListModel(this))
+    , m_loginTestResult(new LoginResultListModel(this))
 {
 }
 
@@ -106,6 +92,28 @@ void PIMAutoconfigSetup::handleReply(const QList<KAccountAutoconfigServer> &serv
     setState(ServerSelection);
 }
 
+void PIMAutoconfigSetup::performLoginTests()
+{
+    const auto login = new LoginTestJob(this);
+    login->setEmail(m_email);
+    login->setPassword(m_password);
+
+    for (const auto protocol : m_enabledProtocols) {
+        const auto server = findServerFromUrlAndProtocol(m_selectedUrlPerProtocol[protocol], protocol);
+        login->addServer(server);
+    }
+
+    connect(login, &KJob::finished, this, [this, login] {
+        qCInfo(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "Login test results:" << login->result;
+
+        m_loginTestResult->setLoginResult(login->result);
+
+        m_state = LoginResultSummary;
+        Q_EMIT stateChanged();
+    });
+    login->start();
+}
+
 void PIMAutoconfigSetup::populateServersByProtocol()
 {
     m_imapServers->setServers(getServersWithProtocol(KAccountAutoconfigServer::IMAP));
@@ -140,12 +148,15 @@ void PIMAutoconfigSetup::populateSelectedUrlMap()
 template<typename F>
 void PIMAutoconfigSetup::dumpServersWithProtocolToConfig(const KAccountAutoconfigServer::Protocol &protocol, F &&callback)
 {
-    if (!m_enabledProtocols.contains(protocol)) {
+    const auto result = getLoginResultForProtocol(protocol);
+    if (!result) {
         return;
     }
-    auto serverConfig = m_builder->config().group(protocolToString(protocol));
-    const auto server = findServerFromUrlAndProtocol(m_selectedUrlPerProtocol[protocol], protocol);
-    callback(server, serverConfig);
+    if (!result->loginSuccess) {
+        return;
+    }
+    auto serverConfig = m_builder->config().group(Helpers::protocolToString(protocol));
+    callback(result->server, serverConfig);
 }
 
 void PIMAutoconfigSetup::dumpServersToConfig()
@@ -155,8 +166,8 @@ void PIMAutoconfigSetup::dumpServersToConfig()
     const auto dumpMailServer = [this](const KAccountAutoconfigServer &server, KConfigGroup &serverConfig) {
         serverConfig.writeEntry(u"hostname"_s, server.url().host());
         serverConfig.writeEntry(u"port"_s, server.url().port());
-        serverConfig.writeEntry(u"socket_type"_s, socketTypeToString(server.socketType()));
-        serverConfig.writeEntry(u"authentication_type"_s, authenticationTypeToString(server.authenticationType()));
+        serverConfig.writeEntry(u"socket_type"_s, Helpers::socketTypeToString(server.socketType()));
+        serverConfig.writeEntry(u"authentication_type"_s, Helpers::authenticationTypeToString(server.authenticationType()));
         serverConfig.writeEntry(u"username"_s, m_email);
     };
 
@@ -230,6 +241,19 @@ KAccountAutoconfigServer PIMAutoconfigSetup::findServerFromUrlAndProtocol(const 
     return servers.first();
 }
 
+std::optional<LoginResult> PIMAutoconfigSetup::getLoginResultForProtocol(KAccountAutoconfigServer::Protocol protocol)
+{
+    auto result = m_loginTestResult->getItems() | std::views::filter([protocol](const auto &kv) {
+                      return kv.server.protocol() == protocol;
+                  });
+    QList<::LoginResult> servers;
+    std::ranges::copy(result, std::back_inserter(servers));
+    if (servers.count() != 1) {
+        return {};
+    }
+    return servers.first();
+}
+
 ServerListModel *PIMAutoconfigSetup::imapServers() const
 {
     return m_imapServers;
@@ -253,6 +277,11 @@ ServerListModel *PIMAutoconfigSetup::calDavServers() const
 ServerListModel *PIMAutoconfigSetup::cardDavServers() const
 {
     return m_cardDavServers;
+}
+
+LoginResultListModel *PIMAutoconfigSetup::loginTestResult() const
+{
+    return m_loginTestResult;
 }
 
 #include "moc_pimautoconfigsetup.cpp"
