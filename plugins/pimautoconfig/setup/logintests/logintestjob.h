@@ -29,9 +29,11 @@ public:
 
 protected:
     Q_SLOT void slotResult(KJob *job) override;
-    LoginTestJobBase *createImapLoginTestJob(const KAccountAutoconfigServer &server);
 
 private:
     QString m_email;
     QString m_password;
+
+    LoginTestJobBase *createImapLoginTestJob(const KAccountAutoconfigServer &server);
+    LoginTestJobBase *createSmtpLoginTestJob(const KAccountAutoconfigServer &server);
 };

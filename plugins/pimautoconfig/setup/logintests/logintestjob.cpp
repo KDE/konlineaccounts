@@ -13,6 +13,7 @@
 
 #include "imaplogintestjob.h"
 #include "logintestjobbase.h"
+#include "smtplogintestjob.h"
 
 LoginTestJob::LoginTestJob(QObject *parent)
     : KCompositeJob(parent)
@@ -70,6 +71,27 @@ LoginTestJobBase *LoginTestJob::createImapLoginTestJob(const KAccountAutoconfigS
     return imap;
 }
 
+LoginTestJobBase *LoginTestJob::createSmtpLoginTestJob(const KAccountAutoconfigServer &server)
+{
+    const auto smtp = new SMTPLoginTestJob(this);
+    smtp->setHostname(server.url().host());
+    smtp->setPort(server.url().port());
+    smtp->setUsername(m_email);
+    smtp->setPassword(m_password);
+    smtp->setSocketType(server.socketType());
+    smtp->setAuthenticationType(server.authenticationType());
+
+    connect(smtp, &KJob::finished, this, [this, smtp, server] {
+        result.emplace_back(LoginResult{
+            .server = server,
+            .loginSuccess = smtp->error() == NoError,
+            .errorString = smtp->errorString(),
+        });
+    });
+
+    return smtp;
+}
+
 void LoginTestJob::addServer(const KAccountAutoconfigServer &server)
 {
     if (server.socketType() == KAccountAutoconfigServer::UnknownSocketType) {
@@ -80,6 +102,9 @@ void LoginTestJob::addServer(const KAccountAutoconfigServer &server)
     switch (server.protocol()) {
     case KAccountAutoconfigServer::IMAP:
         addSubjob(createImapLoginTestJob(server));
+        break;
+    case KAccountAutoconfigServer::SMTP:
+        addSubjob(createSmtpLoginTestJob(server));
         break;
     // TODO: add other protocols
     default:
