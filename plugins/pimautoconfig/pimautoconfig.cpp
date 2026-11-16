@@ -8,6 +8,8 @@
 
 #include <KPluginFactory>
 
+#include "adaptors/imap.h"
+
 K_PLUGIN_CLASS_WITH_JSON(PIMAutoconfigAccount, "metadata.json")
 
 using namespace Qt::StringLiterals;
@@ -15,6 +17,7 @@ using namespace Qt::StringLiterals;
 PIMAutoconfigAccount::PIMAutoconfigAccount(QObject *parent, const KPluginMetaData &md, const QVariantList &args)
     : Account(parent, md, args)
 {
+    new IMAPAdaptor(this, config().group(u"IMAP"_s));
 }
 
 #include "pimautoconfig.moc"

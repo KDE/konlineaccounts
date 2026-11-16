@@ -1,9 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Kenny Lorin <kenny.lorin@enioka.com>
 # SPDX-License-Identifier: BSD-2-Clause
 
-set(KACCOUNTAUTOCONFIG_LIB_VERSION "1.0.0")
-find_package(KF6AccountAutoconfig ${KACCOUTAUTOCONFIG_LIB_VERSION} CONFIG REQUIRED)
-
 set(KIMAP_LIB_VERSION "6.8.40")
 find_package(KPim6IMAP ${KIMAP_LIB_VERSION} CONFIG REQUIRED)
 
