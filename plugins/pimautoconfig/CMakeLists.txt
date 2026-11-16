@@ -5,7 +5,11 @@ add_definitions(-DTRANSLATION_DOMAIN=\"konlineaccounts_pimautoconfig\")
 
 kcoreaddons_add_plugin(pimautoconfig INSTALL_NAMESPACE "konlineaccounts/providers")
 
-target_sources(pimautoconfig PRIVATE pimautoconfig.cpp)
+set(ADAPTORS_SRCS
+        adaptors/helpers.h
+)
+
+target_sources(pimautoconfig PRIVATE pimautoconfig.cpp ${ADAPTORS_SRCS})
 
 target_link_libraries(pimautoconfig PRIVATE accounts)
 
