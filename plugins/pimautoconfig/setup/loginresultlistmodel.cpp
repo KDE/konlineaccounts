@@ -10,7 +10,7 @@
 
 #include <algorithm>
 
-LoginResultListModel::LoginResultListModel(QObject *parent)
+LoginTestListModel::LoginTestListModel(QObject *parent)
     : QAbstractListModel(parent)
 {
 }
@@ -85,9 +85,17 @@ void LoginResultListModel::setLoginResult(const QList<LoginResult> &result)
     m_items = sortedResult;
     endResetModel();
     Q_EMIT countChanged();
+    Q_EMIT successCountChanged();
 }
 
 QList<LoginResult> LoginResultListModel::getItems() const
 {
     return m_items;
+}
+
+int LoginResultListModel::successCount() const
+{
+    return std::ranges::count_if(m_items, [](const auto &item) {
+        return item.loginSuccess;
+    });
 }

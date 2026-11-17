@@ -14,6 +14,8 @@ class LoginResultListModel : public QAbstractListModel
 {
     Q_OBJECT
 
+    Q_PROPERTY(int successCount READ successCount NOTIFY successCountChanged)
+
 public:
     explicit LoginResultListModel(QObject *parent);
 
@@ -38,8 +40,11 @@ public:
 
     [[nodiscard]] QList<LoginResult> getItems() const;
 
+    [[nodiscard]] int successCount() const;
+
 Q_SIGNALS:
     void countChanged();
+    void successCountChanged();
 
 private:
     QList<LoginResult> m_items;
