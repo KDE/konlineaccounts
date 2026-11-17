@@ -66,6 +66,7 @@ void PIMAutoconfigSetup::setProtocolEnabled(const KAccountAutoconfigServer::Prot
     } else {
         m_enabledProtocols.remove(protocol);
     }
+    Q_EMIT protocolSelectedCountChanged();
 }
 
 void PIMAutoconfigSetup::setUrlSelectedForProtocol(const KAccountAutoconfigServer::Protocol &protocol, const QUrl &url)
@@ -282,6 +283,11 @@ ServerListModel *PIMAutoconfigSetup::cardDavServers() const
 LoginResultListModel *PIMAutoconfigSetup::loginTestResult() const
 {
     return m_loginTestResult;
+}
+
+int PIMAutoconfigSetup::enabledProtocolCount() const
+{
+    return m_enabledProtocols.count();
 }
 
 #include "moc_pimautoconfigsetup.cpp"

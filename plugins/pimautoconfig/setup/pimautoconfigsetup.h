@@ -30,6 +30,7 @@ class PIMAutoconfigSetup : public QObject
     Q_PROPERTY(ServerListModel *cardDavServers READ cardDavServers CONSTANT)
 
     Q_PROPERTY(LoginResultListModel *loginTestResult READ loginTestResult CONSTANT)
+    Q_PROPERTY(int enabledProtocolCount READ enabledProtocolCount NOTIFY protocolSelectedCountChanged)
 
 public:
     /**
@@ -66,11 +67,14 @@ public:
 
     [[nodiscard]] LoginResultListModel *loginTestResult() const;
 
+    [[nodiscard]] int enabledProtocolCount() const;
+
 Q_SIGNALS:
     void stateChanged();
     void autoconfigJobFailed();
     void builderChanged();
     void emailChanged();
+    void protocolSelectedCountChanged();
 
 private:
     void handleReply(const QList<KAccountAutoconfigServer> &servers);
