@@ -13,8 +13,12 @@ class LoginTestJobBase : public KJob
     Q_OBJECT
 
 public:
+    enum Error {
+        // Attempted all authentication modes but none succeeded
+        NoValidAuthenticationMode = UserDefinedError,
+    };
+
     explicit LoginTestJobBase(QObject *parent = nullptr);
-    ~LoginTestJobBase() override;
     void start() override;
 
     void setUsername(const QString &username);
