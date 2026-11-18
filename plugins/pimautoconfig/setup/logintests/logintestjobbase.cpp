@@ -11,8 +11,6 @@ LoginTestJobBase::LoginTestJobBase(QObject *parent)
 {
 }
 
-LoginTestJobBase::~LoginTestJobBase() = default;
-
 void LoginTestJobBase::start()
 {
     QMetaObject::invokeMethod(this, &LoginTestJobBase::login, Qt::QueuedConnection);
