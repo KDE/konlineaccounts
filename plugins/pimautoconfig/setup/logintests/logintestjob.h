@@ -9,13 +9,14 @@
 
 #include <KCompositeJob>
 
+#include "logintestjobbase.h"
+
 class LoginTestJob : public KCompositeJob
 {
     Q_OBJECT
 
 public:
     explicit LoginTestJob(QObject *parent = nullptr);
-    ~LoginTestJob() override;
 
     void start() override;
 
@@ -28,6 +29,7 @@ public:
 
 protected:
     Q_SLOT void slotResult(KJob *job) override;
+    LoginTestJobBase *createImapLoginTestJob(const KAccountAutoconfigServer &server);
 
 private:
     QString m_email;
