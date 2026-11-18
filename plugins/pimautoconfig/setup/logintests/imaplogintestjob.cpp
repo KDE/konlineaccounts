@@ -55,6 +55,22 @@ QList<KIMAP::LoginJob::AuthenticationMode> getActualAuthenticationModesForReques
     return {};
 }
 
+KIMAP::LoginJob::EncryptionMode mapSocketType(KAccountAutoconfigServer::SocketType socket)
+{
+    Q_ASSERT(socket != KAccountAutoconfigServer::UnknownSocketType);
+    switch (socket) {
+    case KAccountAutoconfigServer::Plain:
+        return KIMAP::LoginJob::Unencrypted;
+    case KAccountAutoconfigServer::SSL:
+        return KIMAP::LoginJob::SSLorTLS;
+    case KAccountAutoconfigServer::STARTTLS:
+        return KIMAP::LoginJob::STARTTLS;
+    default:
+        qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "Socket type" << socket << "not handled";
+        Q_UNREACHABLE();
+    }
+}
+
 QString getAuthenticationModeAsCapabilityString(KIMAP::LoginJob::AuthenticationMode authenticationMode)
 {
     switch (authenticationMode) {
@@ -81,52 +97,18 @@ QString getAuthenticationModeAsCapabilityString(KIMAP::LoginJob::AuthenticationM
 }
 }
 
-IMAPLoginTestJob::IMAPLoginTestJob(QObject *parent)
-    : LoginTestJobBase(parent)
+IMAPLoginTestJob::IMAPLoginTestJob(const KAccountAutoconfigServer &server, QObject *parent)
+    : LoginTestJobBase(server, parent)
 {
-}
-
-void IMAPLoginTestJob::setHostname(const QString &hostname)
-{
-    m_hostname = hostname;
-}
-
-void IMAPLoginTestJob::setPort(int port)
-{
-    m_port = port;
-}
-
-void IMAPLoginTestJob::setSocketType(KAccountAutoconfigServer::SocketType socket)
-{
-    Q_ASSERT(socket != KAccountAutoconfigServer::UnknownSocketType);
-    switch (socket) {
-    case KAccountAutoconfigServer::Plain:
-        m_encryption = KIMAP::LoginJob::Unencrypted;
-        break;
-    case KAccountAutoconfigServer::SSL:
-        m_encryption = KIMAP::LoginJob::SSLorTLS;
-        break;
-    case KAccountAutoconfigServer::STARTTLS:
-        m_encryption = KIMAP::LoginJob::STARTTLS;
-        break;
-    default:
-        qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "Socket type" << socket << "not handled";
-        Q_UNREACHABLE();
-    }
-}
-
-void IMAPLoginTestJob::setRequestedAuthenticationType(const KAccountAutoconfigServer::AuthenticationType &authentication)
-{
-    requestedAuthenticationType = authentication;
 }
 
 void IMAPLoginTestJob::login()
 {
     qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP)
-        << "Will attempt the following authentication modes:" << getActualAuthenticationModesForRequest(requestedAuthenticationType);
+        << "Will attempt the following authentication modes:" << getActualAuthenticationModesForRequest(m_server.authenticationType());
 
     m_currentAuthenticationModeIndex = 0;
-    const auto session = new KIMAP::Session(m_hostname, m_port, this);
+    const auto session = new KIMAP::Session(m_server.url().host(), m_server.url().port(), this);
     const auto capabilitiesJob = new KIMAP::CapabilitiesJob(session);
     connect(capabilitiesJob, &KJob::result, this, [this, capabilitiesJob, session] {
         auto sessionForNextCalls = session;
@@ -134,7 +116,7 @@ void IMAPLoginTestJob::login()
             qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP)
                 << "IMAP capabilities query failed:" << capabilitiesJob->errorString() << "Using default empty list";
             if (session->state() == KIMAP::Session::Disconnected) {
-                sessionForNextCalls = new KIMAP::Session(m_hostname, m_port, this);
+                sessionForNextCalls = new KIMAP::Session(m_server.url().host(), m_server.url().port(), this);
             }
         }
 
@@ -146,7 +128,7 @@ void IMAPLoginTestJob::login()
 
 void IMAPLoginTestJob::tryNextAuthenticationMode(KIMAP::Session *session, const QStringList &capabilities)
 {
-    const auto modes = getActualAuthenticationModesForRequest(requestedAuthenticationType);
+    const auto modes = getActualAuthenticationModesForRequest(m_server.authenticationType());
     if (m_currentAuthenticationModeIndex >= modes.size()) {
         setError(NoValidAuthenticationMode);
         setErrorText(i18n("Authentication failed"));
@@ -168,7 +150,7 @@ void IMAPLoginTestJob::tryNextAuthenticationMode(KIMAP::Session *session, const 
     const auto login = new KIMAP::LoginJob(session);
     login->setUserName(m_username);
     login->setPassword(m_password);
-    login->setEncryptionMode(m_encryption);
+    login->setEncryptionMode(mapSocketType(m_server.socketType()));
     qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "Attempting login with" << authenticationMode;
     login->setAuthenticationMode(authenticationMode);
     login->start();

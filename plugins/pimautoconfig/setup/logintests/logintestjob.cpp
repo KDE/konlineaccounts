@@ -44,6 +44,14 @@ void LoginTestJob::setPassword(const QString &password)
 
 void LoginTestJob::slotResult(KJob *job)
 {
+    if (const auto loginTestJob = dynamic_cast<LoginTestJobBase *>(job)) {
+        result.emplace_back(LoginResult{
+            .server = loginTestJob->server(),
+            .loginSuccess = loginTestJob->error() == NoError,
+            .errorString = loginTestJob->errorString(),
+        });
+    }
+
     removeSubjob(job);
     if (!hasSubjobs()) {
         emitResult();
@@ -52,42 +60,18 @@ void LoginTestJob::slotResult(KJob *job)
 
 LoginTestJobBase *LoginTestJob::createImapLoginTestJob(const KAccountAutoconfigServer &server)
 {
-    auto const imap = new IMAPLoginTestJob(this);
-    imap->setHostname(server.url().host());
-    imap->setPort(server.url().port());
+    auto const imap = new IMAPLoginTestJob(server, this);
     imap->setUsername(m_email);
     imap->setPassword(m_password);
-    imap->setSocketType(server.socketType());
-    imap->setRequestedAuthenticationType(server.authenticationType());
-
-    connect(imap, &KJob::finished, this, [this, imap, server] {
-        result.emplace_back(LoginResult{
-            .server = server,
-            .loginSuccess = imap->error() == NoError,
-            .errorString = imap->errorString(),
-        });
-    });
 
     return imap;
 }
 
 LoginTestJobBase *LoginTestJob::createSmtpLoginTestJob(const KAccountAutoconfigServer &server)
 {
-    const auto smtp = new SMTPLoginTestJob(this);
-    smtp->setHostname(server.url().host());
-    smtp->setPort(server.url().port());
+    const auto smtp = new SMTPLoginTestJob(server, this);
     smtp->setUsername(m_email);
     smtp->setPassword(m_password);
-    smtp->setSocketType(server.socketType());
-    smtp->setAuthenticationType(server.authenticationType());
-
-    connect(smtp, &KJob::finished, this, [this, smtp, server] {
-        result.emplace_back(LoginResult{
-            .server = server,
-            .loginSuccess = smtp->error() == NoError,
-            .errorString = smtp->errorString(),
-        });
-    });
 
     return smtp;
 }
