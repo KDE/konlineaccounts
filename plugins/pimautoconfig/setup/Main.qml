@@ -134,8 +134,8 @@ SetupItem {
                     onProtocolEnableChanged: (protocol, enabled) => {
                         pimautoconfig.setProtocolEnabled(protocol, enabled)
                     }
-                    onUrlSelectedForProtocol: (protocol, selectedUrl) => {
-                        pimautoconfig.setUrlSelectedForProtocol(protocol, selectedUrl)
+                    onUrlSelectedForProtocol: (protocol, serverIndex) => {
+                        pimautoconfig.setUrlSelectedForProtocol(protocol, serverIndex)
                     }
                 }
                 ProtocolServerSelect {
@@ -144,8 +144,8 @@ SetupItem {
                     onProtocolEnableChanged: (protocol, enabled) => {
                         pimautoconfig.setProtocolEnabled(protocol, enabled)
                     }
-                    onUrlSelectedForProtocol: (protocol, selectedUrl) => {
-                        pimautoconfig.setUrlSelectedForProtocol(protocol, selectedUrl)
+                    onUrlSelectedForProtocol: (protocol, serverIndex) => {
+                        pimautoconfig.setUrlSelectedForProtocol(protocol, serverIndex)
                     }
                 }
                 ProtocolServerSelect {
@@ -154,8 +154,8 @@ SetupItem {
                     onProtocolEnableChanged: (protocol, enabled) => {
                         pimautoconfig.setProtocolEnabled(protocol, enabled)
                     }
-                    onUrlSelectedForProtocol: (protocol, selectedUrl) => {
-                        pimautoconfig.setUrlSelectedForProtocol(protocol, selectedUrl)
+                    onUrlSelectedForProtocol: (protocol, serverIndex) => {
+                        pimautoconfig.setUrlSelectedForProtocol(protocol, serverIndex)
                     }
                 }
                 ProtocolServerSelect {
@@ -164,8 +164,8 @@ SetupItem {
                     onProtocolEnableChanged: (protocol, enabled) => {
                         pimautoconfig.setProtocolEnabled(protocol, enabled)
                     }
-                    onUrlSelectedForProtocol: (protocol, selectedUrl) => {
-                        pimautoconfig.setUrlSelectedForProtocol(protocol, selectedUrl)
+                    onUrlSelectedForProtocol: (protocol, serverIndex) => {
+                        pimautoconfig.setUrlSelectedForProtocol(protocol, serverIndex)
                     }
                 }
                 ProtocolServerSelect {
@@ -174,8 +174,8 @@ SetupItem {
                     onProtocolEnableChanged: (protocol, enabled) => {
                         pimautoconfig.setProtocolEnabled(protocol, enabled)
                     }
-                    onUrlSelectedForProtocol: (protocol, selectedUrl) => {
-                        pimautoconfig.setUrlSelectedForProtocol(protocol, selectedUrl)
+                    onUrlSelectedForProtocol: (protocol, serverIndex) => {
+                        pimautoconfig.setUrlSelectedForProtocol(protocol, serverIndex)
                     }
                 }
 

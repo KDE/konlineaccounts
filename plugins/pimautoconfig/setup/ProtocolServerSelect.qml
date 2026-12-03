@@ -28,7 +28,7 @@ Kirigami.AbstractCard {
     required property int protocol
 
     signal protocolEnableChanged(int protocol, bool enabled)
-    signal urlSelectedForProtocol(int protocol, url selectedUrl)
+    signal urlSelectedForProtocol(int protocol, int serverIndex)
 
     visible: repeater.count > 0
 
@@ -73,7 +73,6 @@ Kirigami.AbstractCard {
                 model: root.serverList
 
                 Controls.RadioButton {
-                    required property url url
                     required property string host
                     required property int port
                     required property string authenticationType
@@ -83,7 +82,7 @@ Kirigami.AbstractCard {
                     Controls.ButtonGroup.group: group
                     leftPadding: indicator.width
                     onClicked: {
-                        root.urlSelectedForProtocol(protocol, url)
+                        root.urlSelectedForProtocol(protocol, index)
                     }
                 }
             }

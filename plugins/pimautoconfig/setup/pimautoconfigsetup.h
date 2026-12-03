@@ -48,7 +48,7 @@ public:
 
     Q_INVOKABLE void registerAutoconfig(const QString &email, const QString &password);
     Q_INVOKABLE void setProtocolEnabled(const KAccountAutoconfigServer::Protocol &protocol, bool enabled);
-    Q_INVOKABLE void setUrlSelectedForProtocol(const KAccountAutoconfigServer::Protocol &protocol, const QUrl &url);
+    Q_INVOKABLE void setUrlSelectedForProtocol(const KAccountAutoconfigServer::Protocol &protocol, int index);
     Q_INVOKABLE void performLoginTests();
     Q_INVOKABLE void dumpServersToConfig();
 
@@ -86,11 +86,6 @@ private:
      * Filters the servers returned by KAccountAutoconfigJob
      */
     QList<KAccountAutoconfigServer> getServersWithProtocol(KAccountAutoconfigServer::Protocol protocol);
-    /**
-     * Finds a server from the list of servers returned by KAccountAutoconfigJob by its protocol/url
-     * Used because we can't pass an entire KAccountAutoconfigServer to our QML view so we can't know which entry was selected
-     */
-    KAccountAutoconfigServer findServerFromUrlAndProtocol(const QUrl &url, KAccountAutoconfigServer::Protocol protocol);
     std::optional<QPair<KAccountAutoconfigServer, QPair<bool, QString>>> getLoginResultForProtocol(KAccountAutoconfigServer::Protocol protocol);
 
     void setState(const State &state);
@@ -106,7 +101,7 @@ private:
     ServerListModel *m_smtpServers;
     ServerListModel *m_calDavServers;
     ServerListModel *m_cardDavServers;
-    QHash<KAccountAutoconfigServer::Protocol, QUrl> m_selectedUrlPerProtocol;
+    QHash<KAccountAutoconfigServer::Protocol, KAccountAutoconfigServer> m_selectedServerPerProtocol;
     QSet<KAccountAutoconfigServer::Protocol> m_enabledProtocols;
 
     LoginTestListModel *m_loginTestResult;
