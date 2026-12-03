@@ -1,8 +1,8 @@
 {
     "KPlugin": {
-        "Name": "Email based auto configuration",
         "Description": "Find all servers that can be configured with a given email",
-        "Icon": "configure"
+        "Icon": "configure",
+        "Name": "Email based auto configuration"
     },
     "X-KOnlineAccounts-Provides": [
         "pop3",
