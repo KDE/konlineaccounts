@@ -1,8 +1,26 @@
 {
     "KPlugin": {
         "Description": "Find all servers that can be configured with a given email",
+        "Description[ca]": "Troba tots els servidors que es poden configurar amb un correu electrònic indicat",
+        "Description[es]": "Encontrar todos los servidores que se pueden configurar con una determinada dirección de correo",
+        "Description[ka]": "ყველა სერვერის პოვნა, რომლის მორგებაც მითითებული ელფოსტითაა შესაძლებელი",
+        "Description[nl]": "Zoek alle servers die kunnen worden geconfigureerd met een opgegeven e-mailadres",
+        "Description[pt_BR]": "Encontre todos os servidores que podem ser configurados com um determinado e-mail",
+        "Description[ru]": "Поиск всех серверов, которые можно настроить по заданному адресу электронной почты",
+        "Description[sl]": "Poišči vse strežnike, ki jih je mogoče konfigurirati z določenim e-poštnim naslovom",
+        "Description[tr]": "Verilen e-posta adresiyle yapılandırılabilen tüm sunucuları bulun",
+        "Description[uk]": "Пошук усіх серверів, які може бути налаштовано за допомогою вказаної адреси електронної пошти",
         "Icon": "configure",
-        "Name": "Email based auto configuration"
+        "Name": "Email based auto configuration",
+        "Name[ca]": "Configuració automàtica basada en correu electrònic",
+        "Name[es]": "Configuración automática basada en correo electrónico",
+        "Name[ka]": "ელფოსტაზე დაფუძნებული ავტომორგება",
+        "Name[nl]": "Automatische configuratie gebaseerd op e-mailadres",
+        "Name[pt_BR]": "Autoconfiguração baseada em e-mail",
+        "Name[ru]": "Автоматическая настройка по адресу электронной почты",
+        "Name[sl]": "Samodejna konfiguracija na podlagi e-pošte",
+        "Name[tr]": "E-posta Tabanlı Otomatik Yapılandırma",
+        "Name[uk]": "Автоматичне налаштовування на основі адреси пошти"
     },
     "X-KOnlineAccounts-Provides": [
         "pop3",
