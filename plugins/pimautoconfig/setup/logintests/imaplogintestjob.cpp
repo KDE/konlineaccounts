@@ -11,6 +11,7 @@
 
 #include "setup_debug.h"
 
+#include <KLocalizedString>
 #include <debug.h>
 #include <kimap/loginjob.h>
 
@@ -148,6 +149,7 @@ void IMAPLoginTestJob::tryNextAuthenticationMode(KIMAP::Session *session, const 
     const auto modes = getActualAuthenticationModesForRequest(requestedAuthenticationType);
     if (m_currentAuthenticationModeIndex >= modes.size()) {
         setError(NoValidAuthenticationMode);
+        setErrorText(i18n("Authentication failed"));
         emitResult();
         return;
     }
@@ -174,6 +176,14 @@ void IMAPLoginTestJob::tryNextAuthenticationMode(KIMAP::Session *session, const 
     connect(login, &KJob::result, this, [this, login, session, capabilities] {
         if (login->error()) {
             qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "IMAP login failed" << login->errorString();
+            if (session->state() == KIMAP::Session::Disconnected) {
+                qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "Got disconnected, stopping here";
+                setError(SessionDisconnected);
+                setErrorText(i18n("Server closed connection"));
+                emitResult();
+                return;
+            }
+
             m_currentAuthenticationModeIndex++;
             tryNextAuthenticationMode(session, capabilities);
             return;
