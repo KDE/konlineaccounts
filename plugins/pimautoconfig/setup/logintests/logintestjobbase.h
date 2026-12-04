@@ -16,6 +16,8 @@ public:
     enum Error {
         // Attempted all authentication modes but none succeeded
         NoValidAuthenticationMode = UserDefinedError,
+        // Got disconnected from server
+        SessionDisconnected,
     };
 
     explicit LoginTestJobBase(QObject *parent = nullptr);
