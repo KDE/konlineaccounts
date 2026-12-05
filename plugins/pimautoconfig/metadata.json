@@ -1,6 +1,7 @@
 {
     "KPlugin": {
         "Description": "Find all servers that can be configured with a given email",
+        "Description[ar]": "البحث عن جميع الخوادم القابلة للإعداد باستخدام عنوان بريد إلكتروني معين",
         "Description[ca]": "Troba tots els servidors que es poden configurar amb un correu electrònic indicat",
         "Description[es]": "Encontrar todos los servidores que se pueden configurar con una determinada dirección de correo",
         "Description[ka]": "ყველა სერვერის პოვნა, რომლის მორგებაც მითითებული ელფოსტითაა შესაძლებელი",
@@ -12,6 +13,7 @@
         "Description[uk]": "Пошук усіх серверів, які може бути налаштовано за допомогою вказаної адреси електронної пошти",
         "Icon": "configure",
         "Name": "Email based auto configuration",
+        "Name[ar]": "الإعداد الآلي عبر البريد الإلكتروني",
         "Name[ca]": "Configuració automàtica basada en correu electrònic",
         "Name[es]": "Configuración automática basada en correo electrónico",
         "Name[ka]": "ელფოსტაზე დაფუძნებული ავტომორგება",
