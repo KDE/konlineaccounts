@@ -1,0 +1,73 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the konlineaccounts package.
+# SPDX-FileCopyrightText: 2026 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: konlineaccounts\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-02 08:21+0000\n"
+"PO-Revision-Date: 2026-12-04 14:43+0400\n"
+"Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
+"Language-Team: ar\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"X-Generator: Lokalize 26.08.1\n"
+
+#: setup/Main.qml:43
+#, kde-format
+msgid "Add"
+msgstr "أضف"
+
+#: setup/Main.qml:48
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Search for servers that can be configured with the given email address"
+msgstr ""
+"البحث عن الخوادم التي يمكن إعدادها باستخدام عنوان البريد الإلكتروني المحدد"
+
+#: setup/Main.qml:59
+#, kde-format
+msgctxt "@action:button"
+msgid "Save"
+msgstr "احفظ"
+
+#: setup/Main.qml:64
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Saves the selected server configuration to a configuration file"
+msgstr "يحفظ الإعدادات المحددة للخادم في ملف الإعدادات"
+
+#: setup/Main.qml:81
+#, kde-format
+msgid "some_email@example.com"
+msgstr "some_email@example.com"
+
+#: setup/Main.qml:82
+#, kde-format
+msgid "Email:"
+msgstr "البريد الإلكترونيّ:"
+
+#: setup/Main.qml:89
+#, kde-format
+msgid "some_password"
+msgstr "some_password"
+
+#: setup/Main.qml:91
+#, kde-format
+msgid "Password:"
+msgstr "كلمة السر:"
+
+#: setup/Main.qml:107
+#, kde-format
+msgid "For email: "
+msgstr "البريد الإلكترونيّ: "
+
+#: setup/ProtocolServerSelect.qml:41
+#, kde-format
+msgid " servers"
+msgstr " الخوادم"
