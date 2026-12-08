@@ -15,7 +15,6 @@ class SMTPLoginTestJob : public LoginTestJobBase
     Q_OBJECT
 public:
     explicit SMTPLoginTestJob(const KAccountAutoconfigServer &server, QObject *parent = nullptr);
-    ~SMTPLoginTestJob() override;
 
 protected:
     void login() override;

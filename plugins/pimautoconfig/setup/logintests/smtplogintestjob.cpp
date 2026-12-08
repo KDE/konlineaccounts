@@ -15,7 +15,7 @@
 
 namespace
 {
-std::optional<KSmtp::Session::EncryptionMode> socketTypeToEncryptionMode(const KAccountAutoconfigServer::SocketType &socket)
+KSmtp::Session::EncryptionMode socketTypeToEncryptionMode(KAccountAutoconfigServer::SocketType socket)
 {
     switch (socket) {
     case KAccountAutoconfigServer::Plain:
@@ -26,11 +26,11 @@ std::optional<KSmtp::Session::EncryptionMode> socketTypeToEncryptionMode(const K
         return KSmtp::Session::STARTTLS;
     case KAccountAutoconfigServer::UnknownSocketType:
     default:
-        return {};
+        Q_UNREACHABLE();
     }
 }
 
-std::optional<KSmtp::LoginJob::AuthMode> authenticationTypeToAuthMode(const KAccountAutoconfigServer::AuthenticationType &authentication)
+KSmtp::LoginJob::AuthMode authenticationTypeToAuthMode(KAccountAutoconfigServer::AuthenticationType authentication)
 {
     switch (authentication) {
     case KAccountAutoconfigServer::PasswordCleartext:
@@ -41,7 +41,7 @@ std::optional<KSmtp::LoginJob::AuthMode> authenticationTypeToAuthMode(const KAcc
     case KAccountAutoconfigServer::Basic:
     case KAccountAutoconfigServer::UnknownAuthentication:
     default:
-        return {};
+        Q_UNREACHABLE();
     }
 }
 }
@@ -51,24 +51,17 @@ SMTPLoginTestJob::SMTPLoginTestJob(const KAccountAutoconfigServer &server, QObje
 {
 }
 
-SMTPLoginTestJob::~SMTPLoginTestJob() = default;
-
 void SMTPLoginTestJob::login()
 {
     const auto session = new KSmtp::Session(m_server.url().host(), m_server.url().port(), this);
-    if (const auto encryption = socketTypeToEncryptionMode(m_server.socketType()); encryption.has_value()) {
-        session->setEncryptionMode(encryption.value());
-    }
+    session->setEncryptionMode(socketTypeToEncryptionMode(m_server.socketType()));
 
     const auto loginJob = new KSmtp::LoginJob(session);
     loginJob->setUserName(m_username);
     loginJob->setPassword(m_password);
+    loginJob->setPreferedAuthMode(authenticationTypeToAuthMode(m_server.authenticationType()));
 
-    if (const auto authMode = authenticationTypeToAuthMode(m_server.authenticationType()); authMode.has_value()) {
-        loginJob->setPreferedAuthMode(authMode.value());
-    }
-
-    connect(loginJob, &KJob::finished, this, [this, loginJob] {
+    connect(loginJob, &KJob::result, this, [this, loginJob] {
         if (loginJob->error()) {
             qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "SMTP login failed:" << loginJob->errorString();
             setError(loginJob->error());
