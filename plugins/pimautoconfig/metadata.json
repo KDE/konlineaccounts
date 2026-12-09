@@ -12,6 +12,7 @@
         "Description[sl]": "Poišči vse strežnike, ki jih je mogoče konfigurirati z določenim e-poštnim naslovom",
         "Description[tr]": "Verilen e-posta adresiyle yapılandırılabilen tüm sunucuları bulun",
         "Description[uk]": "Пошук усіх серверів, які може бути налаштовано за допомогою вказаної адреси електронної пошти",
+        "Description[zh_TW]": "尋找用指定電子郵件可以設定的所有伺服器",
         "Icon": "configure",
         "Name": "Email based auto configuration",
         "Name[ar]": "الإعداد الآلي عبر البريد الإلكتروني",
@@ -24,7 +25,8 @@
         "Name[ru]": "Автоматическая настройка по адресу электронной почты",
         "Name[sl]": "Samodejna konfiguracija na podlagi e-pošte",
         "Name[tr]": "E-posta Tabanlı Otomatik Yapılandırma",
-        "Name[uk]": "Автоматичне налаштовування на основі адреси пошти"
+        "Name[uk]": "Автоматичне налаштовування на основі адреси пошти",
+        "Name[zh_TW]": "基於電子郵件的自動設定"
     },
     "X-KOnlineAccounts-Provides": [
         "pop3",
