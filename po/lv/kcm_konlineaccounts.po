@@ -1,0 +1,96 @@
+# Latvian translation for konlineaccounts.
+# This file is distributed under the same license as the konlineaccounts package.
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: konlineaccounts\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-09-30 00:49+0000\n"
+"PO-Revision-Date: 2026-12-09 11:27+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
+"2);\n"
+"X-Generator: Poedit 3.10\n"
+
+#: ui/Account.qml:31
+#, kde-format
+msgid "Remove"
+msgstr "Noņemt"
+
+#: ui/Account.qml:41
+#, kde-format
+msgctxt "%1 is the name of an online account"
+msgid "These applications are authorized to use %1:"
+msgstr "Šīs lietotnes ir pilnvarotas izmantot %1:"
+
+#: ui/Account.qml:63
+#, kde-format
+msgctxt "%1 is the name of an online account"
+msgid "No applications are authorized to use %1"
+msgstr "Neviena lietotne nav pilnvarota izmantot %1"
+
+#: ui/AddAccountDialog.qml:23
+#, kde-format
+msgctxt "@title:window"
+msgid "Create Account"
+msgstr "Izveidot kontu"
+
+#: ui/App.qml:28
+#, kde-format
+msgctxt "as in 'allow relevant apps to access your account'"
+msgid "Give access to relevant apps:"
+msgstr "Dot piekļuvi attiecīgajām lietotnēm:"
+
+#: ui/App.qml:68
+#, kde-format
+msgid "No relevant apps found"
+msgstr "Attiecīgas lietotnes nav atrastas"
+
+#: ui/App.qml:74
+#, kde-format
+msgctxt "@action:button"
+msgid "Finish"
+msgstr "Pabeigt"
+
+#: ui/Error.qml:25
+#, kde-format
+msgctxt "%1 is an error message"
+msgid "Setup failed: %1"
+msgstr "Iestatīšana neizdevās: %1"
+
+#: ui/Error.qml:29
+#, kde-format
+msgctxt "@action:button"
+msgid "OK"
+msgstr "Labi"
+
+#: ui/main.qml:26
+#, kde-format
+msgid "Add Account…"
+msgstr "Pievienot kontu…"
+
+#: ui/main.qml:44
+#, kde-kuit-format
+msgctxt "@info:usagetip"
+msgid ""
+"This feature is under development and is still considered experimental. "
+"Report all issues <link url='%1'>here</link>."
+msgstr ""
+"Šī iespēja vēl tiek izstrādāta un tiek uzskatīta par eksperimentālu. Par "
+"visām problēmām ziņojiet <link url='%1'>šeit</link>."
+
+#: ui/main.qml:60
+#, kde-format
+msgid "Online accounts service is not running"
+msgstr "Tiešsaistes kontu serviss nedarbojas"
+
+#: ui/main.qml:67
+#, kde-format
+msgid "No accounts configured"
+msgstr "Nav konfigurēts neviens konts"
