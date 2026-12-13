@@ -29,6 +29,7 @@
         "Description[sr]": "Приступ сервисима Гугла",
         "Description[tr]": "Google hizmetlerine erişin",
         "Description[uk]": "Доступ до служб Google",
+        "Description[uz]": "Google xizmatlariga kiriş",
         "Description[zh_CN]": "访问 Google 服务",
         "Description[zh_TW]": "存取 Google 服務",
         "Icon": "im-google",
@@ -61,6 +62,7 @@
         "Name[sr]": "Гугл",
         "Name[tr]": "Google",
         "Name[uk]": "Google",
+        "Name[uz]": "Google",
         "Name[zh_CN]": "Google",
         "Name[zh_TW]": "Google"
     },

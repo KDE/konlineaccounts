@@ -29,6 +29,7 @@
         "Description[sr]": "Приступ сервису Mastodon",
         "Description[tr]": "Mastodon hizmetine erişin",
         "Description[uk]": "Доступ до Mastodon",
+        "Description[uz]": "Mastodonʼga kiriş",
         "Description[zh_CN]": "访问 Mastodon",
         "Description[zh_TW]": "存取 Mastodon",
         "Icon": "mastodon_microblog",
@@ -61,6 +62,7 @@
         "Name[sr]": "Mastodon",
         "Name[tr]": "Mastodon",
         "Name[uk]": "Mastodon",
+        "Name[uz]": "Mastodon",
         "Name[zh_CN]": "Mastodon",
         "Name[zh_TW]": "Mastodon"
     },
