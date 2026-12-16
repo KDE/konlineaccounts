@@ -10,7 +10,7 @@
 
 #include <algorithm>
 
-LoginTestListModel::LoginTestListModel(QObject *parent)
+LoginResultListModel::LoginResultListModel(QObject *parent)
     : QAbstractListModel(parent)
 {
 }
