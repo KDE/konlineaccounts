@@ -122,8 +122,8 @@ void IMAPLoginTestJob::setRequestedAuthenticationType(const KAccountAutoconfigSe
 
 void IMAPLoginTestJob::login()
 {
-    qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP)
-        << "Will attempt the following authentication modes:" << getActualAuthenticationModesForRequest(requestedAuthenticationType);
+    qCDebug(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "Will attempt the following authentication modes:"
+                                                     << getActualAuthenticationModesForRequest(requestedAuthenticationType);
 
     m_currentAuthenticationModeIndex = 0;
     const auto session = new KIMAP::Session(m_hostname, m_port, this);
@@ -138,7 +138,7 @@ void IMAPLoginTestJob::login()
             }
         }
 
-        qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "Got IMAP capabilities:" << capabilitiesJob->capabilities();
+        qCDebug(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "Got IMAP capabilities:" << capabilitiesJob->capabilities();
         tryNextAuthenticationMode(sessionForNextCalls, capabilitiesJob->capabilities());
     });
     capabilitiesJob->start();
@@ -169,7 +169,7 @@ void IMAPLoginTestJob::tryNextAuthenticationMode(KIMAP::Session *session, const 
     login->setUserName(m_username);
     login->setPassword(m_password);
     login->setEncryptionMode(m_encryption);
-    qCWarning(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "Attempting login with" << authenticationMode;
+    qCDebug(LOG_KONLINEACCOUNTS_PIMAUTOCONFIG_SETUP) << "Attempting login with" << authenticationMode;
     login->setAuthenticationMode(authenticationMode);
     login->start();
 
