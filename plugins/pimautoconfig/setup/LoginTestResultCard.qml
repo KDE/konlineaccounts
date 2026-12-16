@@ -37,8 +37,7 @@ Kirigami.AbstractCard {
         }
     }
 
-    contentItem: Kirigami.Padding
-    {
+    contentItem: Kirigami.Padding {
         padding: Kirigami.Units.smallSpacing
         contentItem: ColumnLayout {
             RowLayout {
