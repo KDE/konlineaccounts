@@ -49,9 +49,9 @@ QVariant LoginResultListModel::data(const QModelIndex &index, int role) const
         return Helpers::toUserString(loginResult.server.authenticationType());
     case SocketTypeRole:
         return Helpers::socketTypeToString(loginResult.server.socketType());
-    case LoginResultRole:
+    case LoginSuccessRole:
         return loginResult.loginSuccess;
-    case LoginResultErrorStringRole:
+    case LoginErrorStringRole:
         return loginResult.errorString;
     default:
         return {};
@@ -68,8 +68,8 @@ QHash<int, QByteArray> LoginResultListModel::roleNames() const
         {ProtocolRole, "protocol"},
         {AuthenticationTypeRole, "authenticationType"},
         {SocketTypeRole, "socketType"},
-        {LoginResultRole, "loginResult"},
-        {LoginResultErrorStringRole, "loginResultErrorString"},
+        {LoginSuccessRole, "loginSuccess"},
+        {LoginErrorStringRole, "loginErrorString"},
     });
     return parentRoles;
 }

@@ -27,8 +27,8 @@ Kirigami.AbstractCard {
     required property string protocol
     required property string authenticationType
     required property string socketType
-    required property bool loginResult
-    required property string loginResultErrorString
+    required property bool loginSuccess
+    required property string loginErrorString
 
     header: RowLayout {
         Kirigami.Heading {
@@ -62,8 +62,8 @@ Kirigami.AbstractCard {
             Kirigami.InlineMessage {
                 Layout.fillWidth: true
                 type: Kirigami.MessageType.Error
-                visible: !loginResult
-                text: visible ? _tr.i18n(loginResultErrorString) : ""
+                visible: !loginSuccess
+                text: visible ? _tr.i18n(loginErrorString) : ""
             }
         }
     }

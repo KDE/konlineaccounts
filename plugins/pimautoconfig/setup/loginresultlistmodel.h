@@ -26,8 +26,8 @@ public:
         ProtocolRole,
         AuthenticationTypeRole,
         SocketTypeRole,
-        LoginResultRole,
-        LoginResultErrorStringRole,
+        LoginSuccessRole,
+        LoginErrorStringRole,
     };
 
     [[nodiscard]] int rowCount(const QModelIndex &parent) const override;
