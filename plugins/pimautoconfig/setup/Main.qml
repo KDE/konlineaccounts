@@ -56,12 +56,12 @@ SetupItem {
                 id: loginTestButton
                 visible: pimautoconfig.state === PIMAutoconfigSetup.ServerSelection
                 enabled: pimautoconfig.state === PIMAutoconfigSetup.ServerSelection && !loginTestJobRunningIndicator.running && pimautoconfig.enabledProtocolCount > 0
-                text: _tr.i18nc("@action:button", "Login")
+                text: _tr.i18nc("@action:button", "Test connection")
                 hoverEnabled: true
                 Controls.ToolTip.visible: hovered
                 Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
                 Controls.ToolTip.text: _tr.i18nc("@info:tooltip", enabled
-                    ? "Attempt to login on the selected servers"
+                    ? "Attempt to authenticate on the selected servers"
                     : "Select at least one server before tring to log in"
                 )
                 onClicked: {
