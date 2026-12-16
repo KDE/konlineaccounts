@@ -196,7 +196,9 @@ SetupItem {
 
                 Repeater {
                     model: pimautoconfig.loginTestResult
-                    delegate: LoginTestResultCard {}
+                    delegate: LoginTestResultCard {
+                        Layout.fillWidth: true
+                    }
                 }
 
                 Controls.BusyIndicator {

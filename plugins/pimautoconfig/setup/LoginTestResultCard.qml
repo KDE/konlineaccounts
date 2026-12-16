@@ -17,8 +17,6 @@ import org.kde.konlineaccounts.pimautoconfig
 import org.kde.konlineaccounts
 
 Kirigami.AbstractCard {
-    Layout.fillWidth: true
-
     KI18nContext {
         id: _tr
         translationDomain: "konlineaccounts_pimautoconfig"
