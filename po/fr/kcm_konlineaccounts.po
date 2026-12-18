@@ -1,78 +1,97 @@
-# SPDX-FileCopyrightText: 2026 Xavier Besnard <xavier.besnard@kde.org>
 msgid ""
 msgstr ""
 "Project-Id-Version: konlineaccounts\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-09-30 00:49+0000\n"
-"PO-Revision-Date: 2026-10-01 13:32+0200\n"
-"Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
-"Language-Team: fr\n"
+"PO-Revision-Date: 2026-12-17 04:32+0000\n"
+"Last-Translator: KDE Francophone <kde-francophone@kde.org>\n"
+"Language-Team: KDE Francophone <kde-francophone@kde.org>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.1\n"
 
 #: ui/Account.qml:31
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Remove"
 msgid "Remove"
 msgstr "Supprimer"
 
 #: ui/Account.qml:41
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "%1 is the name of an online account"
+#| msgid "These applications are authorized to use %1:"
 msgctxt "%1 is the name of an online account"
 msgid "These applications are authorized to use %1:"
 msgstr "Ces applications sont autorisées à utiliser %1 :"
 
 #: ui/Account.qml:63
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "%1 is the name of an online account"
+#| msgid "No applications are authorized to use %1"
 msgctxt "%1 is the name of an online account"
 msgid "No applications are authorized to use %1"
 msgstr "Aucune application n'est autorisée à utiliser %1."
 
 #: ui/AddAccountDialog.qml:23
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Create Account"
 msgctxt "@title:window"
 msgid "Create Account"
 msgstr "Créer un compte"
 
 #: ui/App.qml:28
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "as in 'allow relevant apps to access your account'"
+#| msgid "Give access to relevant apps:"
 msgctxt "as in 'allow relevant apps to access your account'"
 msgid "Give access to relevant apps:"
 msgstr "Donner un accès aux applications pertinentes :"
 
 #: ui/App.qml:68
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "No relevant apps found"
 msgid "No relevant apps found"
 msgstr "Aucune application pertinente n'a été trouvée."
 
 #: ui/App.qml:74
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Finish"
 msgctxt "@action:button"
 msgid "Finish"
 msgstr "Terminer"
 
 #: ui/Error.qml:25
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "%1 is an error message"
+#| msgid "Setup failed: %1"
 msgctxt "%1 is an error message"
 msgid "Setup failed: %1"
 msgstr "Échec de la configuration : %1"
 
 #: ui/Error.qml:29
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "OK"
 msgctxt "@action:button"
 msgid "OK"
 msgstr "Ok"
 
 #: ui/main.qml:26
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Add Account…"
 msgid "Add Account…"
 msgstr "Ajouter un compte…"
 
 #: ui/main.qml:44
-#, kde-kuit-format
+#, fuzzy, kde-kuit-format
+#| msgctxt "@info:usagetip"
+#| msgid ""
+#| "This feature is under development and is still considered experimental. "
+#| "Report all issues <link url='%1'>here</link>."
 msgctxt "@info:usagetip"
 msgid ""
 "This feature is under development and is still considered experimental. "
@@ -83,12 +102,14 @@ msgstr ""
 "url='%1'>ici</link>."
 
 #: ui/main.qml:60
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Online accounts service is not running"
 msgid "Online accounts service is not running"
 msgstr "Le service de comptes en ligne ne fonctionne pas."
 
 #: ui/main.qml:67
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "No accounts configured"
 msgid "No accounts configured"
 msgstr "Aucun compte n'est configuré."
 
